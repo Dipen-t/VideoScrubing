@@ -1,0 +1,295 @@
+/* ═══════════════════════════════════════════════════════
+   ÉLEVÉ — Luxury Residences Showcase
+   Design System & Styles
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Base ── */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lenis smooth scroll integration */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  background: #0a0908;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Scroll Section (drives the animation) ── */
+.walkthrough-section {
+  height: 3000vh;
+  position: relative;
+}
+
+/* ── Sticky Container (holds canvas + overlays) ── */
+.sticky-container {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Video (scroll-scrubbed) ── */
+.sticky-container video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Cinematic Gradient Overlay ── */
+.canvas-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 9, 8, 0.35) 0%,
+      rgba(10, 9, 8, 0.05) 30%,
+      rgba(10, 9, 8, 0.0) 50%,
+      rgba(10, 9, 8, 0.05) 70%,
+      rgba(10, 9, 8, 0.45) 100%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Vignette Effect ── */
+.canvas-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(10, 9, 8, 0.25) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════════════════════
+   TEXT OVERLAYS
+   ═══════════════════════════════════════════════════════ */
+
+.text-overlay {
+  position: absolute;
+  z-index: 2;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ── Center Aligned ── */
+.text-center-overlay {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 90%;
+  max-width: 800px;
+}
+
+/* ── Left Aligned ── */
+.text-left-overlay {
+  top: 50%;
+  left: clamp(2rem, 8vw, 8rem);
+  transform: translateY(-50%);
+  text-align: left;
+  max-width: 500px;
+}
+
+/* ── Right Aligned ── */
+.text-right-overlay {
+  top: 50%;
+  right: clamp(2rem, 8vw, 8rem);
+  transform: translateY(-50%);
+  text-align: right;
+  max-width: 500px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Eyebrow Label ── */
+.text-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.6rem, 0.9vw, 0.8rem);
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Hero Title (largest) ── */
+.text-hero {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(4rem, 11vw, 9rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  line-height: 0.95;
+  color: #fff;
+  text-shadow: 0 4px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Display Heading ── */
+.text-display {
+  font-family: 'Cormorant', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Thin Divider Line ── */
+.text-divider {
+  width: 50px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+  margin: 1.5rem auto;
+  transition: width 0.6s ease;
+}
+
+.text-left-overlay .text-divider {
+  margin: 1.5rem 0;
+}
+
+.text-right-overlay .text-divider {
+  margin: 1.5rem 0 1.5rem auto;
+}
+
+/* ── Subtitle ── */
+.text-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.75rem;
+  line-height: 1.6;
+}
+
+/* ── Call-to-Action Button ── */
+.text-cta {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 1rem 2.5rem;
+  margin-top: 1.75rem;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.text-cta:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.25em;
+}
+
+/* ── Bottom Progress Indicator ── */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scroll-indicator span {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .walkthrough-section {
+    height: 2000vh;
+  }
+
+  .text-left-overlay,
+  .text-right-overlay {
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    max-width: 90%;
+  }
+
+  .text-left-overlay .text-divider,
+  .text-right-overlay .text-divider {
+    margin: 1.25rem auto;
+  }
+
+  .text-cta {
+    padding: 0.85rem 2rem;
+  }
+}
